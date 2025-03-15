@@ -46,6 +46,15 @@
     font-weight: 500;
     font-style: normal;
     font-size: 2.5em;
+
+}
+
+.logo_heading{
+    transition: transform 0.5s ease-in-out;;
+}
+
+.logo_heading:hover{
+    transform: scale(1.2);
 }
 
 .topbar button{
@@ -64,6 +73,35 @@
 .helpbtm{
     display: flex;
     gap: 30px;
+
+}
+
+.hp{
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.hp:hover{
+    transform: scale(0.8);
+
+}
+
+.ls{
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.ls a{
+    text-decoration: none;
+    color: #E7F0F7;
+}
+
+.hp a{
+    text-decoration: none;
+    color: #E7F0F7;
+}
+
+.ls:hover{
+    transform: scale(0.8);
+
 }
 
 .helpbtm img{
@@ -84,6 +122,15 @@
     padding: 9px 0px;
 }
 
+#sidebar-active{
+    display: none;
+}
+
+.open-sidebar-button, .close-sidebar-button{
+    display: none;
+}
+
+
 .leftpart{
     display: flex;
     flex-direction: row;
@@ -103,6 +150,41 @@
     font-size: large;
 }
 
+.home:hover{
+    text-decoration: underline;
+    transform: scale(0.8);
+}
+
+.home{
+    transition:all 0.2s ease-in-out;
+}
+
+.about:hover{
+    text-decoration:underline;
+    transform: scale(0.8);
+}
+
+.about{
+    transition:all 0.2s ease-in-out;
+}
+
+.contact:hover{
+    text-decoration: underline;
+    transform: scale(0.8);
+}
+
+.contact{
+    transition:all 0.2s ease-in-out;
+}
+
+.services:hover{
+    text-decoration: underline;
+    transform: scale(0.8);
+}
+
+.services{
+    transition:all 0.2s ease-in-out;
+}
 /* hero section */
 
 .banner{
@@ -133,12 +215,34 @@
     font-size: 3em;
     font-weight:500;
     line-height: 0.5;
+    animation-name: slide_right;
+    animation-duration: 3s;
+    animation-delay: 0ms;
+    animation-iteration-count: 1;
 }
 
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes slide_right{
+    from{
+        transform:translateX(50%)
+    }
+
+    to{
+        transform:translateX(0%)
+    }
+}
 .para_section span{
     color: #FFFFFF;
     font-size: 3em;
     font-weight: 900;
+    animation-name: slide_right;
+    animation-duration: 3s;
+    animation-delay: 80ms;
+    animation-iteration-count: 1;
 }
 
 .para_section p{
@@ -146,6 +250,17 @@
     font-weight: 300;
     font-size: large;
     line-height: normal;
+    animation-name: fadeIn;
+    animation-duration: 5s;
+    animation-delay: 0ms;
+    animation-iteration-count: 1;
+}
+
+.images_section img{
+    animation-name: fadeIn;
+    animation-duration: 4s;
+    animation-delay: 0ms;
+    animation-iteration-count: 1;
 }
 
 /* our section */
@@ -166,6 +281,7 @@
     gap: 100px;
     width: 100%;
     height: auto;
+
 }
 
 .cardx{
@@ -173,6 +289,15 @@
     height: 358px;
     border: 3.5px solid #1D76EA;
     border-radius: 10px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    animation-name: appear;
+    animation-timeline: view();
+    animation-range: entry 0% cover 45%;
+}
+
+.cardx:hover{
+    transform: scale(1.1);
+    box-shadow: 0px 6px 15px rgba(0, 0, 0, 0.3);
 }
 
 .card4{
@@ -242,12 +367,18 @@
     font-size: 3em;
     font-weight:500;
     line-height: 0.5;
+    animation-name: appear;
+    animation-timeline: view();
+    animation-range: entry 0% cover 45%;
 }
 
 .right span{
     color: #1D76EA;
     font-size: 3em;
     font-weight: 900;
+    animation-name: appear;
+    animation-timeline: view();
+    animation-range: entry 0% cover 45%;
 }
 
 .right p{
@@ -255,6 +386,33 @@
     font-weight: 300;
     font-size: large;
     line-height: normal;
+}
+
+.left img{
+    animation: slide_left;
+    animation-timeline: view();
+    animation-range: entry 0% cover 45%;
+}
+
+@keyframes slide_left{
+    from{
+        transform: translateX(-100%);
+    }
+    to{
+        transform: translateX(0%);
+    }
+}
+
+@keyframes appear{
+    from{
+        opacity: 0;
+        scale: 0.5;
+    }
+
+    to{
+       opacity: 1;
+        scale: 1;
+    }
 }
 
 /* footer section */
@@ -406,28 +564,66 @@
     }
 
     .btmbar{
+        flex-direction: column;
+        align-items: flex-start;
+        position: fixed;
+        top: 0;
+        right: -100%;
+        z-index: 10;
+        width: 100%;
+        height: auto;
+        backdrop-filter: blur(15px);
+        transition: 0.55s ease-out;
+        padding: 0;
+
+    }
+
+    .container svg{
         display: flex;
-        flex-wrap: wrap;
-        justify-content: center;
-        padding: 10px 0px;
+        align-items: center;
+        float: right;
     }
 
     .btmbar a{
-        font-size: 0.7em;
-        line-height: 15px;
+        font-size: 1.2em;
+        box-sizing: border-box;
+        height: auto;
+        width: 100%;
+        padding: 5px 30px;
+        justify-content: flex-start;
+        color: black;
+    }
+    .btmbar{
+        gap: 10px;
     }
 
+    .open-sidebar-button, .close-sidebar-button{
+        display: block;
+    }
+
+    .close-sidebar-button{
+        
+        padding: 25px 25px;
+        
+    }
+
+    .close-sidebar-button{
+        fill: #E7F0F7;
+    }
+
+    #sidebar-active:checked ~ .btmbar{
+        right: 0;
+    }
+
+    .leftpart, .rightpart{
+        flex-direction: column;
+        gap: 5px;
+    }
     .rightpart{
-        gap: 20px;
+        padding-bottom: 20px;
     }
-
-    .leftpart{
-        border-bottom: 1px solid black;
-        display: flex;
-        align-items: center;
-        gap: 17px;
-    }
-
+    
+    
     /* hero section */
     
     .banner{
@@ -452,13 +648,13 @@
     .para_section h2{
         text-align: center;
         color: #FFFFFF;
-        font-size: 1.5em;
+        font-size: 1.7em;
     }
 
     .para_section span{
         text-align: center;
         color: #FFFFFF;
-        font-size: 1.5em;
+        font-size: 1.7em;
         font-weight: 900;
     }
 
@@ -528,8 +724,9 @@
     }
     
     .text_section p{
-        line-height: 1em;
-        font-size: 0.95rem;
+        line-height: 1.1em;
+        font-size: 0.9rem;
+        font-weight: 200;
     }
 
      /* hero section2 */
@@ -579,8 +776,12 @@
     }
     
     .right p{
-        font-size:1em;
+        font-size:0.8em;
         text-align: justify;
+        border:2px solid #03045E;
+        border-radius: 10px;
+        box-shadow: 2px 5px #03045E;
+        padding: 4px;
     }
 
      /* footer section */
