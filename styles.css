@@ -81,7 +81,7 @@
 }
 
 .hp:hover{
-    transform: scale(0.8);
+    transform: scale(1.2);
 
 }
 
@@ -100,7 +100,7 @@
 }
 
 .ls:hover{
-    transform: scale(0.8);
+    transform: scale(1.2);
 
 }
 
